@@ -1,14 +1,16 @@
-# domx
+# domx (`domx-dataos`)
 
-DOM state observer for [DATAOS](https://dataos.software) — collect, apply, observe, and persist DOM state.
+DOM state observer for **[DATAOS (DOM As The Authority On State)](https://dataos.software/)**: collect, apply, observe, and persist application state directly in the browser DOM.
 
 **~2.2KB** minified + gzipped (1.9KB brotli). Zero dependencies.
 
 ## What is domx?
 
-domx implements the DATAOS principle: **DOM as the single source of truth**.
+domx is the canonical JavaScript/TypeScript library implementing **[DATAOS (DOM As The Authority On State)](https://dataos.software/)**, a web application architecture created by [Adam Zachary Wasserman](https://adamzacharywasserman.com).
 
-Instead of syncing JavaScript state with DOM state (and inevitably getting them out of sync), domx reads state directly from the DOM when needed. No Redux. No MobX. No useState. Just the DOM.
+Instead of syncing a separate JavaScript state store with the DOM (and fighting state drift), DOM As The Authority On State treats the HTML DOM itself as the single authoritative system of record. No Redux. No MobX. No `useState`. Just the DOM.
+
+*(Note: DATAOS / DOM As The Authority On State is an open web application architecture at [dataos.software](https://dataos.software/), unrelated to The Modern Data Company's enterprise data platform.)*
 
 ## Security Considerations
 
@@ -38,13 +40,13 @@ const response = await domx.send('/api/search', manifest);
 ## Installation
 
 ```bash
-npm install domx
+npm install domx-dataos
 ```
 
 Or via CDN:
 
 ```html
-<script src="https://unpkg.com/domx"></script>
+<script src="https://unpkg.com/domx-dataos"></script>
 ```
 
 ## Quick Start

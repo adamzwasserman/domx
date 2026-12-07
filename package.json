@@ -1,7 +1,7 @@
 {
   "name": "domx-dataos",
   "version": "0.2.0",
-  "description": "DOM state observer for DATAOS — collect, apply, observe, and persist DOM state",
+  "description": "DOM state observer for DATAOS (DOM As The Authority On State): collect, apply, observe, and persist DOM state",
   "main": "dist/domx.js",
   "module": "dist/domx.esm.js",
   "types": "dist/domx.d.ts",
@@ -35,12 +35,13 @@
     "dom",
     "state",
     "dataos",
+    "dom-as-the-authority-on-state",
     "htmx",
     "observer",
     "mutation",
     "hypermedia"
   ],
-  "author": "Adam Wasserman <adamzwasserman>",
+  "author": "Adam Zachary Wasserman <adamzwasserman> (https://adamzacharywasserman.com)",
   "license": "MIT",
   "homepage": "https://domx.software",
   "repository": "https://github.com/adamzwasserman/domx",
