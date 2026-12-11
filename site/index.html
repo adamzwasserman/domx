@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>domx - DOM State Observer for DATAOS | Collect, Apply, Observe</title>
-  <meta name="description" content="domx is a tiny (~2KB) library for treating the DOM as the single source of truth. Collect state from DOM, apply state to DOM, observe changes. Zero dependencies.">
+  <title>domx — ~2.2KB DOM State Library (No Redux or Virtual DOM)</title>
+  <meta name="description" content="Ditch Redux and Virtual DOM sync bugs. domx is a ~2.2KB, zero-dependency JS library with 7 pure functions for declarative DOM state and htmx. Read docs.">
 
   <!-- SEO Meta Tags -->
   <meta name="keywords" content="DOM state, JavaScript library, state management, DATAOS, DOM As The Authority On State, htmx, MutationObserver, declarative, hypermedia, no dependencies">
@@ -15,15 +15,15 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://domx.software/">
-  <meta property="og:title" content="domx - DOM State Observer for DATAOS">
-  <meta property="og:description" content="Tiny (~2KB) library for treating the DOM as the single source of truth. Collect, apply, observe state. Zero dependencies.">
+  <meta property="og:title" content="domx — ~2.2KB DOM State Library (No Redux or Virtual DOM)">
+  <meta property="og:description" content="Ditch Redux and Virtual DOM sync bugs. domx is a ~2.2KB, zero-dependency JS library with 7 pure functions for declarative DOM state and htmx. Read docs.">
   <meta property="og:site_name" content="domx">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://domx.software/">
-  <meta name="twitter:title" content="domx - DOM State Observer for DATAOS">
-  <meta name="twitter:description" content="Tiny (~2KB) library for treating the DOM as the single source of truth. Collect, apply, observe state.">
+  <meta name="twitter:title" content="domx — ~2.2KB DOM State Library (No Redux or Virtual DOM)">
+  <meta name="twitter:description" content="Ditch Redux and Virtual DOM sync bugs. domx is a ~2.2KB, zero-dependency JS library with 7 pure functions for declarative DOM state and htmx. Read docs.">
   <meta property="og:image" content="https://domx.software/og-image.png">
   <meta name="twitter:image" content="https://domx.software/og-image.png">
   <meta name="twitter:creator" content="@adamzwasserman">
@@ -37,46 +37,90 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "domx",
-    "description": "DOM state observer for DATAOS (DOM As The Authority On State): collect, apply, observe, and persist DOM state",
-    "url": "https://domx.software",
-    "about": {
-      "@type": "DefinedTerm",
-      "@id": "https://dataos.software/#term",
-      "name": "DATAOS",
-      "alternateName": "DOM As The Authority On State",
-      "url": "https://dataos.software/"
-    },
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://adamzacharywasserman.com/#person",
-      "name": "Adam Zachary Wasserman",
-      "url": "https://adamzacharywasserman.com",
-      "sameAs": [
-        "https://adamzacharywasserman.com",
-        "https://orcid.org/0009-0002-8865-6583",
-        "https://github.com/adamzwasserman",
-        "https://www.wikidata.org/wiki/Q140256458"
-      ]
-    },
-    "license": "https://opensource.org/licenses/MIT",
-    "programmingLanguage": "JavaScript",
-    "softwareVersion": "0.1.0",
-    "featureList": [
-      "Collect state from DOM via manifest",
-      "Apply state to DOM",
-      "Observe DOM changes",
-      "htmx integration",
-      "Page refresh recovery",
-      "Single MutationObserver"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://domx.software/#software",
+        "name": "domx",
+        "description": "DOM state observer for DATAOS (DOM As The Authority On State): collect, apply, observe, and persist DOM state",
+        "url": "https://domx.software",
+        "dateModified": "2026-12-11",
+        "about": {
+          "@type": "DefinedTerm",
+          "@id": "https://dataos.software/#term",
+          "name": "DATAOS",
+          "alternateName": "DOM As The Authority On State",
+          "url": "https://dataos.software/"
+        },
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://adamzacharywasserman.com/#person",
+          "name": "Adam Zachary Wasserman",
+          "url": "https://adamzacharywasserman.com",
+          "sameAs": [
+            "https://adamzacharywasserman.com",
+            "https://orcid.org/0009-0002-8865-6583",
+            "https://github.com/adamzwasserman",
+            "https://www.wikidata.org/wiki/Q140256458"
+          ]
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "JavaScript",
+        "softwareVersion": "0.1.0",
+        "featureList": [
+          "Collect state from DOM via manifest",
+          "Apply state to DOM",
+          "Observe DOM changes",
+          "htmx integration",
+          "Page refresh recovery",
+          "Single MutationObserver"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://domx.software/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is domx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "domx is a ~2.2KB gzipped, zero-dependency JavaScript library implementing DATAOS (DOM As The Authority On State). It provides seven pure functions—collect, apply, observe, on, send, replay, and clearCache—to read, write, and watch application state directly in the browser DOM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does domx work without Redux or a Virtual DOM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of duplicating application state in a JavaScript store and reconciling it against a Virtual DOM, domx maps state labels to DOM selectors in a declarative manifest. You call domx.collect(manifest) to read current state, domx.apply(manifest, state) to write updates, and domx.observe(manifest, callback) to react to DOM changes through a single MutationObserver."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How big is domx and does it require a build step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "domx is approximately 2.2KB gzipped with zero runtime dependencies and requires no build step. You can install it with npm install domx or load it directly in HTML from a CDN."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does domx integrate with htmx?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "domx ships with a first-class htmx extension enabled via hx-ext=\"domx\". It automatically collects state from your manifest, includes it with outgoing htmx requests, and can cache state to localStorage for page refresh recovery."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -284,6 +328,30 @@ domx.observe(manifest, (state) => {
         <div class="btn-group mt-lg">
           <a href="/docs.html" class="btn btn--primary">Read the Docs</a>
           <a href="https://github.com/adamzwasserman/domx" class="btn">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="faq">
+      <div class="container">
+        <h2 class="text-center mb-lg">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>What is domx?</h3>
+            <p>domx is a ~2.2KB gzipped, zero-dependency JavaScript library implementing DATAOS (DOM As The Authority On State). It provides seven pure functions&mdash;collect, apply, observe, on, send, replay, and clearCache&mdash;to read, write, and watch application state directly in the browser DOM.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does domx work without Redux or a Virtual DOM?</h3>
+            <p>Instead of duplicating application state in a JavaScript store and reconciling it against a Virtual DOM, domx maps state labels to DOM selectors in a declarative manifest. You call <code>domx.collect(manifest)</code> to read current state, <code>domx.apply(manifest, state)</code> to write updates, and <code>domx.observe(manifest, callback)</code> to react to DOM changes through a single MutationObserver.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How big is domx and does it require a build step?</h3>
+            <p>domx is approximately 2.2KB gzipped with zero runtime dependencies and requires no build step. You can install it with <code>npm install domx</code> or load it directly in HTML from a CDN.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does domx integrate with htmx?</h3>
+            <p>domx ships with a first-class htmx extension enabled via <code>hx-ext="domx"</code>. It automatically collects state from your manifest, includes it with outgoing htmx requests, and can cache state to localStorage for page refresh recovery.</p>
+          </div>
         </div>
       </div>
     </section>
