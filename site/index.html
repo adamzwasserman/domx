@@ -39,25 +39,19 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "SoftwareSourceCode",
         "@id": "https://domx.software/#software",
         "name": "domx",
         "description": "DOM state observer for DATAOS (DOM As The Authority On State): collect, apply, observe, and persist DOM state",
-        "url": "https://domx.software",
-        "dateModified": "2026-12-11",
+        "url": "https://domx.software/",
+        "codeRepository": "https://github.com/adamzwasserman/domx",
+        "dateModified": "2026-12-24",
         "about": {
           "@type": "DefinedTerm",
           "@id": "https://dataos.software/#term",
           "name": "DATAOS",
           "alternateName": "DOM As The Authority On State",
           "url": "https://dataos.software/"
-        },
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
         },
         "author": {
           "@type": "Person",
@@ -73,15 +67,7 @@
         },
         "license": "https://opensource.org/licenses/MIT",
         "programmingLanguage": "JavaScript",
-        "softwareVersion": "0.1.0",
-        "featureList": [
-          "Collect state from DOM via manifest",
-          "Apply state to DOM",
-          "Observe DOM changes",
-          "htmx integration",
-          "Page refresh recovery",
-          "Single MutationObserver"
-        ]
+        "version": "0.1.0"
       },
       {
         "@type": "FAQPage",
